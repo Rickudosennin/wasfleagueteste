@@ -2,7 +2,7 @@ import {watchTeams, watchPlayerResults, watchPlayoffPlayerResults} from './leagu
 import {schedule} from './league-engine.js';
 import {playoffBracket} from './playoff-engine.js';
 import {playerKey} from './player-results.js';
-import {characters, characterImages} from './tekken-characters.js';
+import {characters, characterImages} from './tekken-characters.js?v=2';
 
 const get = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);

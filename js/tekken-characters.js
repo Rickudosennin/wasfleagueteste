@@ -37,12 +37,12 @@ export const characters = [
   [
     "cla",
     "Clive",
-    "imagens/tekken8/full/TK8_ch_cla_icon_new_webp_0.webp"
+    "imagens/tekken8/full/TK8_ch_cli_icon_new_webp_0.webp"
   ],
   [
     "cli",
     "Claudio",
-    "imagens/tekken8/full/TK8_ch_cli_icon_new_webp_0.webp"
+    "imagens/tekken8/full/TK8_ch_cla_icon_new_webp_0.webp"
   ],
   [
     "dra",
