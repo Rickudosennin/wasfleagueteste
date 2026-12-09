@@ -5,7 +5,8 @@ const $ = id => document.getElementById(id);
 const panel = $('team-editor');
 let snapshots = {};
 let data = teams.map(({id}) => freshTeam(id));
-let current = 0;
+const requestedTeam = Number(new URLSearchParams(location.search).get('team'));
+let current = Math.max(0, teams.findIndex(team => team.id === requestedTeam));
 let draft;
 let revision;
 let authorized = false;
@@ -17,7 +18,7 @@ try {
   legacy = JSON.parse(localStorage.getItem('wasf-rosters-v1'));
 } catch {}
 
-const el=(tag,cls,txt)=>{let n=document.createElement(tag);n.className=cls||'';if(txt)n.textContent=txt;return n};function render(){let t=draft ?? data[current];$('tabs').replaceChildren(...data.map((v,i)=>{let b=el('button',i===current?'active':'',v.name);b.onclick=()=>selectTeam(i);return b}));let p=$('poster');p.style.setProperty('--accent',t.color);p.replaceChildren(el('div','poster-kicker','OFFICIAL ROSTER / SEASON 2027'));let f=el('div','poster-footer');if(t.logo){let img=el('img');img.src=t.logo;img.alt='Logo da equipe';f.append(img)}f.append(el('b','',t.name),el('small','','WASF LEAGUE'));p.append(f);p.append(teamStats(teams[current].id));let grid=el('div','players');let sorted=[...t.players];let cap=sorted.findIndex(x=>x.captain);if(cap>=0){let c=sorted.splice(cap,1)[0];sorted.splice(1,0,c)}for(let v of sorted){let card=el('div','player'+(v.captain?' captain':'')),visual=el('div','player-visual');if(v.photo){let img=el('img');img.src=v.photo;img.alt=v.name;img.style.setProperty('--x',v.x+'%');img.style.setProperty('--y',v.y+'%');img.style.setProperty('--scale',v.scale/100);visual.append(img)}else visual.append(el('div','placeholder','FOTO DO PLAYER'));let info=el('div','player-info');info.append(el('b','',v.name),el('small','',v.captain?'CAPITÃO':'JOGADOR'));card.append(visual,info);grid.append(card)}p.append(grid);}
+const el=(tag,cls,txt)=>{let n=document.createElement(tag);n.className=cls||'';if(txt)n.textContent=txt;return n};function render(){let t=draft ?? data[current];$('tabs').replaceChildren(...data.map((v,i)=>{let b=el('button',i===current?'active':'',v.name);b.onclick=()=>selectTeam(i);return b}));let p=$('poster');p.style.setProperty('--accent',t.color);p.replaceChildren(el('div','poster-kicker','OFFICIAL ROSTER / SEASON 2027'));let f=el('div','poster-footer');if(t.logo){let img=el('img');img.src=t.logo;img.alt='Logo da equipe';f.append(img)}f.append(el('b','',t.name),el('small','','WASF LEAGUE'));p.append(f);p.append(teamStats(teams[current].id));let grid=el('div','players');let sorted=[...t.players];let cap=sorted.findIndex(x=>x.captain);if(cap>=0){let c=sorted.splice(cap,1)[0];sorted.splice(1,0,c)}for(let v of sorted){let card=el('div','player'+(v.captain?' captain':'')),visual=el('a','player-visual');visual.href='player.html?'+new URLSearchParams({team:teams[current].id,player:v.name});visual.setAttribute('aria-label','Perfil de '+v.name);if(v.photo){let img=el('img');img.src=v.photo;img.alt=v.name;img.style.setProperty('--x',v.x+'%');img.style.setProperty('--y',v.y+'%');img.style.setProperty('--scale',v.scale/100);visual.append(img)}else visual.append(el('div','placeholder','FOTO DO PLAYER'));let info=el('div','player-info');info.append(el('b','',v.name),el('small','',v.captain?'CAPITÃO':'JOGADOR'));card.append(visual,info);grid.append(card)}p.append(grid);}
 
 const fixtures = schedule();
 let results;
