@@ -53,3 +53,16 @@
   .roster-poster .team-stats td { padding-inline: 5px; }
   .roster-poster .team-stats tr > :first-child { width: auto; }
 }
+
+.roster-poster .poster-footer {
+  margin-top: 8px;
+  gap: 12px;
+  text-align: left;
+}
+.roster-poster .poster-footer img { flex: 0 0 64px; }
+.roster-poster .poster-footer b { overflow-wrap: anywhere; }
+.roster-poster .poster-footer small { flex-shrink: 0; }
+@media (max-width: 520px) {
+  .roster-poster .poster-footer { flex-wrap: wrap; }
+  .roster-poster .poster-footer img { flex-basis: 48px; width: 48px; height: 48px; }
+}
