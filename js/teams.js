@@ -17,7 +17,7 @@ try {
   legacy = JSON.parse(localStorage.getItem('wasf-rosters-v1'));
 } catch {}
 
-const el=(tag,cls,txt)=>{let n=document.createElement(tag);n.className=cls||'';if(txt)n.textContent=txt;return n};function render(){let t=draft ?? data[current];$('tabs').replaceChildren(...data.map((v,i)=>{let b=el('button',i===current?'active':'',v.name);b.onclick=()=>selectTeam(i);return b}));let p=$('poster');p.style.setProperty('--accent',t.color);p.replaceChildren(el('div','poster-kicker','OFFICIAL ROSTER / SEASON 2027'),el('div','poster-title',t.name));p.append(teamStats(teams[current].id));let grid=el('div','players');let sorted=[...t.players];let cap=sorted.findIndex(x=>x.captain);if(cap>=0){let c=sorted.splice(cap,1)[0];sorted.splice(1,0,c)}for(let v of sorted){let card=el('div','player'+(v.captain?' captain':'')),visual=el('div','player-visual');if(v.photo){let img=el('img');img.src=v.photo;img.alt=v.name;img.style.setProperty('--x',v.x+'%');img.style.setProperty('--y',v.y+'%');img.style.setProperty('--scale',v.scale/100);visual.append(img)}else visual.append(el('div','placeholder','FOTO DO PLAYER'));let info=el('div','player-info');info.append(el('b','',v.name),el('small','',v.captain?'CAPIT�O':'JOGADOR'));card.append(visual,info);grid.append(card)}p.append(grid);let f=el('div','poster-footer');if(t.logo){let img=el('img');img.src=t.logo;img.alt='Logo da equipe';f.append(img)}f.append(el('b','',t.name),el('small','','WASF LEAGUE'));p.append(f)}
+const el=(tag,cls,txt)=>{let n=document.createElement(tag);n.className=cls||'';if(txt)n.textContent=txt;return n};function render(){let t=draft ?? data[current];$('tabs').replaceChildren(...data.map((v,i)=>{let b=el('button',i===current?'active':'',v.name);b.onclick=()=>selectTeam(i);return b}));let p=$('poster');p.style.setProperty('--accent',t.color);p.replaceChildren(el('div','poster-kicker','OFFICIAL ROSTER / SEASON 2027'),el('div','poster-title',t.name));p.append(teamStats(teams[current].id));let grid=el('div','players');let sorted=[...t.players];let cap=sorted.findIndex(x=>x.captain);if(cap>=0){let c=sorted.splice(cap,1)[0];sorted.splice(1,0,c)}for(let v of sorted){let card=el('div','player'+(v.captain?' captain':'')),visual=el('div','player-visual');if(v.photo){let img=el('img');img.src=v.photo;img.alt=v.name;img.style.setProperty('--x',v.x+'%');img.style.setProperty('--y',v.y+'%');img.style.setProperty('--scale',v.scale/100);visual.append(img)}else visual.append(el('div','placeholder','FOTO DO PLAYER'));let info=el('div','player-info');info.append(el('b','',v.name),el('small','',v.captain?'CAPITÃO':'JOGADOR'));card.append(visual,info);grid.append(card)}p.append(grid);let f=el('div','poster-footer');if(t.logo){let img=el('img');img.src=t.logo;img.alt='Logo da equipe';f.append(img)}f.append(el('b','',t.name),el('small','','WASF LEAGUE'));p.append(f)}
 
 const fixtures = schedule();
 let results;
@@ -36,7 +36,7 @@ function teamStats(teamId) {
   const table = el('table', 'team-stats');
   table.append(el('caption', '', 'Fase regular'));
   const header = table.createTHead().insertRow();
-  for (const title of ['Categoria', 'Vit�rias', 'Derrotas', 'Aproveitamento']) {
+  for (const title of ['Categoria', 'Vitórias', 'Derrotas', 'Aproveitamento']) {
     const cell = el('th', '', title);
     cell.scope = 'col';
     header.append(cell);
@@ -81,7 +81,7 @@ async function photo(file) {
   }
 }
 
-function editor(){if (!draft) return;let t=draft;$('name').value=t.name;$('color').value=t.color;$('logo').value='';$('name').oninput=e=>{t.name=e.target.value;render()};$('color').oninput=e=>{t.color=e.target.value;render()};$('logo').onchange=async e=>{try{if(e.target.files[0]){t.logo=await loadPhoto(e.target.files[0]);render()}}catch{$('status').textContent='Falha ao carregar imagem'}};let g=el('div','edit-grid');t.players.forEach((v,i)=>{let a=el('article');a.append(el('b','','Jogador '+(i+1)));function field(label,type,value,fn,min,max){let l=el('label','',label+' '),n=el('input');n.type=type;if(type==='file')n.accept='image/*';else n.value=value;if(type==='text')n.maxLength=80;if(min!==undefined){n.min=min;n.max=max}n.oninput=fn;l.append(n);a.append(l)}field('Nick','text',v.name,e=>{v.name=e.target.value;render()});field('Foto','file','',async e=>{try{if(e.target.files[0]){v.photo=await loadPhoto(e.target.files[0]);render()}}catch{$('status').textContent='Falha ao carregar imagem'}});for(let [prop,label,min,max] of [['x','Horizontal',-40,40],['y','Vertical',-40,40],['scale','Tamanho',60,150]])field(label,'range',v[prop],e=>{v[prop]=Number(e.target.value);render()},min,max);let b=el('button','',v.captain?'Capit�o atual':'Definir capit�o');b.onclick=()=>{t.players.forEach(x=>x.captain=x===v);render();editor()};a.append(b);g.append(a)});$('editors').replaceChildren(g)}
+function editor(){if (!draft) return;let t=draft;$('name').value=t.name;$('color').value=t.color;$('logo').value='';$('name').oninput=e=>{t.name=e.target.value;render()};$('color').oninput=e=>{t.color=e.target.value;render()};$('logo').onchange=async e=>{try{if(e.target.files[0]){t.logo=await loadPhoto(e.target.files[0]);render()}}catch{$('status').textContent='Falha ao carregar imagem'}};let g=el('div','edit-grid');t.players.forEach((v,i)=>{let a=el('article');a.append(el('b','','Jogador '+(i+1)));function field(label,type,value,fn,min,max){let l=el('label','',label+' '),n=el('input');n.type=type;if(type==='file')n.accept='image/*';else n.value=value;if(type==='text')n.maxLength=80;if(min!==undefined){n.min=min;n.max=max}n.oninput=fn;l.append(n);a.append(l)}field('Nick','text',v.name,e=>{v.name=e.target.value;render()});field('Foto','file','',async e=>{try{if(e.target.files[0]){v.photo=await loadPhoto(e.target.files[0]);render()}}catch{$('status').textContent='Falha ao carregar imagem'}});for(let [prop,label,min,max] of [['x','Horizontal',-40,40],['y','Vertical',-40,40],['scale','Tamanho',60,150]])field(label,'range',v[prop],e=>{v[prop]=Number(e.target.value);render()},min,max);let b=el('button','',v.captain?'Capitão atual':'Definir capitão');b.onclick=()=>{t.players.forEach(x=>x.captain=x===v);render();editor()};a.append(b);g.append(a)});$('editors').replaceChildren(g)}
 
 async function loadPhoto(file) {
   pendingImages++;
@@ -104,7 +104,7 @@ function loadDraft() {
 function selectTeam(index) {
   if (saving || index === current) return;
   if (draft && JSON.stringify(draft) !== JSON.stringify(data[current]) &&
-      !confirm('Descartar as altera��es deste elenco?')) return;
+      !confirm('Descartar as alterações deste elenco?')) return;
   current = index;
   loadDraft();
 }
@@ -135,12 +135,12 @@ watchTeams((documents, connected) => {
   render();
 }, () => {
   ready = false;
-  $('sync').textContent = 'N�o foi poss�vel carregar os elencos.';
+  $('sync').textContent = 'Não foi possível carregar os elencos.';
   updateAccess();
 });
 
 $('reset').onclick = () => {
-  if (draft && confirm('Restaurar equipe provis�ria?')) {
+  if (draft && confirm('Restaurar equipe provisória?')) {
     draft = freshTeam(current + 1);
     editor();
     render();
@@ -174,9 +174,9 @@ $('import').onclick = async () => {
     draft = imported;
     render();
     editor();
-    $('status').textContent = 'Pr�via carregada. Confira os dados antes de publicar.';
+    $('status').textContent = 'Prévia carregada. Confira os dados antes de publicar.';
   } catch {
-    $('status').textContent = 'N�o foi poss�vel importar a pr�via local.';
+    $('status').textContent = 'Não foi possível importar a prévia local.';
   }
 };
 
@@ -189,13 +189,13 @@ $('save').onclick = async () => {
   saving = true;
   const controls = [...panel.querySelectorAll('input, button')];
   controls.forEach(control => { control.disabled = true; });
-  $('status').textContent = 'Publicando.';
+  $('status').textContent = 'Publicando…';
   try {
     await saveTeam(current + 1, revision, draft);
     panel.open = false;
     $('sync').textContent = 'Elenco publicado.';
   } catch (error) {
-    $('status').textContent = error.code ? 'N�o foi poss�vel publicar o elenco.' : error.message;
+    $('status').textContent = error.code ? 'Não foi possível publicar o elenco.' : error.message;
   } finally {
     saving = false;
     controls.forEach(control => { control.disabled = false; });
