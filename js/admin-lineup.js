@@ -1,3 +1,4 @@
+import {playerKey} from './player-results.js?v=2';
 import {characters} from './tekken-characters.js';
 
 const panel = document.getElementById('set-lineup');
@@ -8,7 +9,7 @@ export function resetLineup() {
   activeKey = undefined;
 }
 
-export function renderLineup(ids, teams, key, locked, format) {
+export function renderLineup(ids, teams, key, locked, format, previousPlayers) {
   panel.hidden = ids.length !== 2;
   panel.disabled = locked;
   if (panel.hidden) {
@@ -16,7 +17,7 @@ export function renderLineup(ids, teams, key, locked, format) {
     return;
   }
   const rosters = ids.map(id => teams[id]?.team);
-  const signature = JSON.stringify([key, ids, rosters.map(team => team?.players.map(player => player.name))]);
+  const signature = JSON.stringify([key, ids, previousPlayers, rosters.map(team => team?.players.map(player => player.name))]);
   if (signature === activeKey) return;
   activeKey = signature;
 
@@ -35,7 +36,13 @@ export function renderLineup(ids, teams, key, locked, format) {
     };
     const player = addField('Jogador', document.createElement('select'));
     player.append(new Option('Selecione', ''));
-    for (const entry of team?.players ?? []) player.append(new Option(entry.name, entry.name));
+    const previous = playerKey(previousPlayers[index] ?? '');
+    for (const entry of team?.players ?? []) {
+      const rested = Boolean(previous) && playerKey(entry.name) === previous;
+      const option = new Option(rested ? entry.name + ' · jogou o set anterior' : entry.name, entry.name);
+      option.disabled = rested;
+      player.append(option);
+    }
     const character = addField('Personagem', document.createElement('select'));
     character.append(new Option('Selecione', ''));
     for (const [id, name] of characters) character.append(new Option(name, id));

@@ -1,4 +1,4 @@
-import {addLineup, readLineups} from './player-results.js';
+import {addLineup, readLineups} from './player-results.js?v=2';
 import {schedule, score, teams} from './league-engine.js';
 import {playoffAction, playoffBracket, qualifyingSeeds} from './playoff-engine.js';
 
@@ -21,8 +21,8 @@ export function watchPlayerResults(onChange, onError) {
 
 export function watchPlayoffPlayerResults(onChange, onError) {
   return watchMatchDocument('playoffs', data => {
-    const {seeds, rounds} = readPlayoffs(data);
-    return {seeds, rounds, lineups: rounds.map((sets, index) => readLineups(data?.['stage' + index], sets))};
+    const {seeds, rounds, revision} = readPlayoffs(data);
+    return {seeds, rounds, revision, lineups: rounds.map((sets, index) => readLineups(data?.['stage' + index], sets))};
   }, onChange, onError);
 }
 

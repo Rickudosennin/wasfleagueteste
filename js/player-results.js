@@ -17,6 +17,12 @@ export function addLineup(data, rounds, side, lineup, winner, target) {
     Boolean(playerKey(entry.name)) && characterIds.has(entry.character);
   if (!valid(first) || !valid(second)) throw new Error('Selecione jogador e personagem nos dois lados.');
 
+  const last = previous.at(-1);
+  if ([first, second].some((entry, index) => {
+    const lastName = (index === 0 ? last?.first : last?.second)?.name;
+    return typeof lastName === 'string' && playerKey(entry.name) === playerKey(lastName);
+  })) throw new Error('O jogador do set anterior deve ficar um set de fora.');
+
   const scores = [first.games, second.games];
   if (scores.some(value => value !== null) &&
       (!scores.every(value => Number.isInteger(value) && value >= 0) ||
