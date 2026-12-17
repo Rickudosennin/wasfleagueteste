@@ -1,4 +1,4 @@
-import {freshTeam, watchResults, watchAdmin, watchTeams, saveTeam} from './league-store.js';
+import {freshTeam, watchResults, watchAdmin, watchTeams, saveTeam} from './league-store.js?v=5';
 import {schedule, score, teams} from './league-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -28,7 +28,9 @@ function reserves(p, t) {
   box.append(el('h3', 'reserves-title', 'Reservas'));
   const grid = el('div', 'reserves-grid');
   for (const r of list) {
-    const card = el('div', 'reserve');
+    const card = el('a', 'reserve');
+    card.href = 'player.html?' + new URLSearchParams({team: teams[current].id, player: r.name});
+    card.setAttribute('aria-label', 'Perfil de ' + r.name);
     card.append(el('b', '', r.name), el('small', '', r.role || 'Reserva'));
     grid.append(card);
   }
