@@ -65,10 +65,13 @@ if(next){
  facts.replaceChildren(...[['RODADA',String(round).padStart(2,'0')+' / '+dates.length],['DATA',next.date+'/2027'],['HORÁRIO','20H BRT'],['TURNO',next.leg===1?'TURNO':'RETURNO'],['FOLGA',tname(rest).toUpperCase()]].map(([k,v])=>{const d=el('div');d.append(el('em','',k),el('b','',v));return d}));
 }else{document.querySelector('#gd-date').textContent='Temporada regular encerrada';facts.replaceChildren()}
 function side(id,role){
- const t=rosters[id]?.team||{},w=el('div','team '+role.toLowerCase());w.style.setProperty('--t',logoColor.get(t.logo)||t.color||'#a51d2c');
- if(t.logo&&!logoColor.has(t.logo)&&!logoPending.has(t.logo)){logoPending.add(t.logo);loadLogoColor(t.logo).then(c=>{logoColor.set(t.logo,c);render()})}
+ const t=rosters[id]?.team||{},w=el('div','team '+role.toLowerCase());
+ const logo=t.logo||(/^free agents?$/i.test(t.name||'')?'assets/wasf-logo.svg':'');
+ const manual=t.color&&t.color.toLowerCase()!=='#d52b42'?t.color:'';
+ w.style.setProperty('--t',manual||logoColor.get(logo)||t.color||'#a51d2c');
+ if(logo&&!manual&&!logoColor.has(logo)&&!logoPending.has(logo)){logoPending.add(logo);loadLogoColor(logo).then(c=>{logoColor.set(logo,c);render()})}
  const th=el('div','th'),lg=el('span','lg');
- if(t.logo){const im=el('img');im.src=t.logo;im.alt='';lg.classList.add('has-logo');lg.append(im)}else lg.textContent=letter(id);
+ if(logo){const im=el('img');im.src=logo;im.alt='';lg.classList.add('has-logo');lg.append(im)}else lg.textContent=letter(id);
  const row = ranking.get(id);
  const form = role+' · '+row.wins+'V '+(row.played-row.wins)+'D · '+row.points+' pts';
  const info=el('div');info.append(el('h3','',t.name||'Equipe '+letter(id)),el('p','',form));th.append(lg,info);
