@@ -66,7 +66,7 @@ if(next){
 }else{document.querySelector('#gd-date').textContent='Temporada regular encerrada';facts.replaceChildren()}
 function side(id,role){
  const t=rosters[id]?.team||{},w=el('div','team '+role.toLowerCase());
- const logo=t.logo||(/^free agents?$/i.test(t.name||'')?'assets/wasf-logo.svg':'');
+ const logo=t.logo||(/^free agents?$/i.test(t.name||'')?'assets/free-agent-logo.png':'');
  const manual=t.color&&t.color.toLowerCase()!=='#d52b42'?t.color:'';
  w.style.setProperty('--t',manual||logoColor.get(logo)||t.color||'#a51d2c');
  if(logo&&!manual&&!logoColor.has(logo)&&!logoPending.has(logo)){logoPending.add(logo);loadLogoColor(logo).then(c=>{logoColor.set(logo,c);render()})}
