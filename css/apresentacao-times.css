@@ -1,7 +1,7 @@
 /* Apresentação das equipes: palco fixo 1920x1080, escalado para a janela (OBS / gravação de tela). */
 html,body.apt-body{margin:0;height:100%;background:#000;overflow:hidden}
-.apt-fit{position:fixed;inset:0;display:grid;place-items:center}
-.apt{--c:#d52b42;position:relative;width:1920px;min-width:1920px;max-width:none;margin:0;padding:0;height:1080px;flex:none;overflow:hidden;background:#0c0d10;color:#fff;font-family:var(--b,"Barlow",system-ui,sans-serif);transform-origin:center}
+.apt-fit{position:fixed;inset:0;overflow:hidden}
+.apt{--c:#d52b42;position:absolute;left:50%;top:50%;margin:-540px 0 0 -960px;padding:0;width:1920px;min-width:1920px;max-width:none;height:1080px;flex:none;overflow:hidden;background:#0c0d10;color:#fff;font-family:var(--b,"Barlow",system-ui,sans-serif);transform-origin:center}
 .apt::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 80% at 22% 50%,color-mix(in srgb,var(--c) 38%,#000),transparent 70%),repeating-linear-gradient(132deg,transparent 0 44px,#ffffff08 45px 46px)}
 .apt-left{position:absolute;left:0;top:0;width:820px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding-bottom:70px}
 .apt-logo{width:420px;height:420px;object-fit:contain;filter:drop-shadow(0 14px 40px #000c)}
