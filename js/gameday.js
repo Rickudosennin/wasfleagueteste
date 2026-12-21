@@ -2,6 +2,7 @@ import{dates,restingTeam,schedule,score}from './league-engine.js';
 import {regularRanking} from './playoff-engine.js';
 import {watchCasters, watchResults, watchTeams} from './league-store.js';
 let rosters={},results={};
+let countTimer=null;
 const matches=schedule();
 const artIds=['jin','kaz','rei','kin','hwo','ali','lar','jun','lil','hei','cla','dvj'];
 const characterArt=new Map(artIds.map((id,i)=>[dates[i],id]));
@@ -64,6 +65,7 @@ if(next){
  document.querySelector('#gd-date').textContent='Rodada '+round+' | Temporada 2027';
  facts.replaceChildren(...[['RODADA',String(round).padStart(2,'0')+' / '+dates.length],['DATA',next.date+'/2027'],['HORÁRIO','20H BRT'],['TURNO',next.leg===1?'TURNO':'RETURNO'],['FOLGA',tname(rest).toUpperCase()]].map(([k,v])=>{const d=el('div');d.append(el('em','',k),el('b','',v));return d}));
 }else{document.querySelector('#gd-date').textContent='Temporada regular encerrada';facts.replaceChildren()}
+startCountdown(next,next?dates.indexOf(next.date)+1:0);
 function side(id,role){
  const t=rosters[id]?.team||{},w=el('div','team '+role.toLowerCase());
  const logo=t.logo||(/^free agents?$/i.test(t.name||'')?'assets/free-agent-logo.png':'');
@@ -102,3 +104,23 @@ watchCasters(({casters}, ready) => {
     name.textContent = caster.name; li.append(av, name); return li;
   }));
 }, () => {});
+
+// Contador regressivo ate o proximo jogo (20h BRT, UTC-3 fixo, independente do fuso do visitante).
+function startCountdown(next,round){
+ clearInterval(countTimer);
+ const box=document.querySelector('#gd-count');if(!box)return;
+ if(!next){box.replaceChildren();return;}
+ const [d,m]=next.date.split('/');
+ const target=Date.parse('2027-'+m+'-'+d+'T20:00:00-03:00');
+ const cell=(v,l)=>{const c=document.createElement('div'),b=document.createElement('b'),e=document.createElement('em');b.textContent=v;e.textContent=l;c.append(b,e);return c};
+ const tick=()=>{
+  const left=target-Date.now();
+  if(left<=0){const live=document.createElement('p');live.className='gd-live';live.textContent='AO VIVO · RODADA '+String(round).padStart(2,'0');box.replaceChildren(live);return;}
+  const t=Math.floor(left/1000),pad=n=>String(n).padStart(2,'0');
+  const title=document.createElement('small');title.textContent='PRÓXIMA RODADA EM';
+  const row=document.createElement('div');row.className='gd-count-row';
+  row.append(cell(pad(Math.floor(t/86400)),'DIAS'),cell(pad(Math.floor(t%86400/3600)),'HORAS'),cell(pad(Math.floor(t%3600/60)),'MIN'),cell(pad(t%60),'SEG'));
+  box.replaceChildren(title,row);
+ };
+ tick();countTimer=setInterval(tick,1000);
+}
